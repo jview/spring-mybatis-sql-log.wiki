@@ -1,8 +1,9 @@
-java接口调用链分析-使用说明
+# java接口调用链分析-使用说明
+
 java接口调用链分析，实现从调用开始，可以是从控制层->业务层->dao层及数据库执行的全过程接口调用关系的日志与分析。
 功能采用注解+java拦截器+异步线程池的处理机制，以减少对正常业务的影响。同时允许一定的配置性，以便于忽略一些不必要的sql日志，以减少日志量，提高性能。
 
-1，系统配置参数spring-context.xml
+### 1，系统配置参数spring-context.xml
 
 <!-- 系统配置参数 -->
 	<bean id="sysconfigs" class="org.jview.fwork.basedata.util.Sysconfigs">
@@ -26,7 +27,7 @@ java接口调用链分析，实现从调用开始，可以是从控制层->业�
          </property>
 	</bean>
  
-2，代码注解LogService
+### 2，代码注解LogService
 
 `
 	@LogService(title="logMsg.findPageByLogMsg", author="cjh", calls="LogMsgMapper.selectByExample", descs=LogService.noDatas)
@@ -39,10 +40,10 @@ java接口调用链分析，实现从调用开始，可以是从控制层->业�
 }
 `
 
-3，单元测试效果
+### 3，单元测试效果
 ![单元测试效果](https://github.com/jview/spring-mybatis-sql-log/blob/master/src/docs/pics/1.png)
 
-4，操作日志查看v_log_db
+### 4，操作日志查看v_log_db
 1)查询结果
 ![查询结果](https://github.com/jview/spring-mybatis-sql-log/blob/master/src/docs/pics/2.png)
 
@@ -55,7 +56,7 @@ java接口调用链分析，实现从调用开始，可以是从控制层->业�
 
 ![](https://github.com/jview/spring-mybatis-sql-log/blob/master/src/docs/pics/5.png)
 
-5，将日志的json_ret中的sql拿去执行。
+### 5，将日志的json_ret中的sql拿去执行。
 ![](https://github.com/jview/spring-mybatis-sql-log/blob/master/src/docs/pics/6.png)
 
 
